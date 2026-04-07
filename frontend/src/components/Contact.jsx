@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 const LINKS = (profile) => [
   { icon: "✉️", type: "Email", val: profile.email, href: `mailto:${profile.email}` },
   { icon: "📞", type: "Phone", val: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
@@ -18,7 +20,7 @@ const Contact = ({ profile }) => {
     e.preventDefault();
     setStatus("sending");
     try {
-      await axios.post("/api/contact", form);
+      await axios.post(`${API_BASE}/api/contact`, form);
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
     } catch {
